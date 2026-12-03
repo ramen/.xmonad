@@ -1,11 +1,14 @@
+import qualified Data.Map as M
 import XMonad
+import XMonad.Actions.MouseGestures
 import XMonad.Hooks.EwmhDesktops
 import XMonad.Hooks.ManageDocks
 import XMonad.Layout.LayoutModifier (ModifiedLayout)
 import XMonad.Layout.NoBorders (smartBorders)
 import XMonad.Layout.Spacing
 import XMonad.Layout.Reflect (reflectHoriz)
-import XMonad.Util.EZConfig (additionalKeysP)
+import qualified XMonad.StackSet as W
+import XMonad.Util.EZConfig (additionalKeysP, additionalMouseBindings)
 import XMonad.Util.SpawnOnce
 
 myTerminal :: String
@@ -40,6 +43,13 @@ myStartupHook = do
     spawnIfExists "polybar" "polybar -c ~/.xmonad/polybar/config.ini main &"
     spawnOnce "xsetroot -solid '#1a1b26'"
 
+myMouseGestures :: M.Map [Direction2D] (Window -> X ())
+myMouseGestures = M.fromList
+    [ ([U], \w -> focus w >> windows W.swapUp)
+    , ([D], \w -> focus w >> windows W.swapDown)
+    , ([R], \w -> focus w >> windows W.swapMaster)
+    ]
+
 main :: IO ()
 main = xmonad . ewmhFullscreen . ewmh . docks $ def
     { modMask            = mod4Mask
@@ -54,4 +64,6 @@ main = xmonad . ewmhFullscreen . ewmh . docks $ def
     , ("M-S-[",       sendMessage Expand)
     , ("M-S-]",       sendMessage Shrink)
     , ("<Print>",     spawn "xfce4-screenshooter -f")
+    ] `additionalMouseBindings`
+    [ ((noModMask, button2), mouseGesture myMouseGestures)
     ]
