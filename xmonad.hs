@@ -1,4 +1,5 @@
 import qualified Data.Map as M
+import MouseTileResize (mouseTileDividers, weightedTall)
 import XMonad
 import XMonad.Actions.MouseGestures
 import XMonad.Hooks.EwmhDesktops
@@ -29,9 +30,9 @@ myLauncher = "rofi -show drun -config ~/.xmonad/rofi/config.rasi"
 mySpacing :: l a -> ModifiedLayout Spacing l a
 mySpacing = spacingRaw False (Border 4 4 4 4) True (Border 4 4 4 4) True
 
-myLayout = avoidStruts $ smartBorders $ mySpacing (reflectHoriz tiled ||| Full)
+myLayout = avoidStruts $ mouseTileDividers $ smartBorders $ mySpacing (reflectHoriz tiled ||| Full)
   where
-    tiled = Tall 1 (3/100) (1/2)
+    tiled = weightedTall 1 (3/100) (1/2)
 
 -- Optional helpers are started only if installed, so the config works as-is.
 spawnIfExists :: String -> String -> X ()
