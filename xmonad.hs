@@ -4,6 +4,7 @@ import XMonad
 import XMonad.Actions.MouseGestures
 import XMonad.Hooks.EwmhDesktops
 import XMonad.Hooks.ManageDocks
+import XMonad.Hooks.ManageHelpers (doCenterFloat)
 import XMonad.Layout.LayoutModifier (ModifiedLayout)
 import XMonad.Layout.NoBorders (smartBorders)
 import XMonad.Layout.Spacing
@@ -53,6 +54,11 @@ myMouseGestures = M.fromList
     , ([R], \w -> focus w >> windows W.swapMaster)
     ]
 
+myManageHook :: ManageHook
+myManageHook = composeAll
+    [ appName =? "gmrun" <||> className =? "Gmrun" --> doCenterFloat
+    ]
+
 main :: IO ()
 main = xmonad . ewmhFullscreen . ewmh . docks $ def
     { modMask            = mod4Mask
@@ -61,6 +67,7 @@ main = xmonad . ewmhFullscreen . ewmh . docks $ def
     , normalBorderColor  = myNormalBorderColor
     , focusedBorderColor = myFocusedBorderColor
     , layoutHook         = myLayout
+    , manageHook         = myManageHook <+> manageHook def
     , startupHook        = myStartupHook
     } `additionalKeysP`
     [ ("M-p",         spawn myLauncher)
