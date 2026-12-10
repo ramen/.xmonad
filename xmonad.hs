@@ -4,7 +4,7 @@ import XMonad
 import XMonad.Actions.MouseGestures
 import XMonad.Hooks.EwmhDesktops
 import XMonad.Hooks.ManageDocks
-import XMonad.Hooks.ManageHelpers (doCenterFloat)
+import XMonad.Hooks.ManageHelpers (doRectFloat)
 import XMonad.Layout.LayoutModifier (ModifiedLayout)
 import XMonad.Layout.NoBorders (smartBorders)
 import XMonad.Layout.Spacing
@@ -56,7 +56,7 @@ myMouseGestures = M.fromList
 
 myManageHook :: ManageHook
 myManageHook = composeAll
-    [ appName =? "gmrun" <||> className =? "Gmrun" --> doCenterFloat
+    [ appName =? "gmrun" <||> className =? "Gmrun" --> doRectFloat (W.RationalRect 0.3 0.42 0.4 0.07)
     ]
 
 main :: IO ()
