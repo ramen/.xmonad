@@ -9,6 +9,7 @@ import XMonad.Layout.NoBorders (smartBorders)
 import XMonad.Layout.Spacing
 import XMonad.Layout.Reflect (reflectHoriz)
 import qualified XMonad.StackSet as W
+import XMonad.Util.Cursor (setDefaultCursor, xC_left_ptr)
 import XMonad.Util.EZConfig (additionalKeysP, additionalMouseBindings)
 import XMonad.Util.SpawnOnce
 
@@ -40,6 +41,7 @@ spawnIfExists bin cmd = spawnOnce $ "command -v " ++ bin ++ " >/dev/null && " ++
 
 myStartupHook :: X ()
 myStartupHook = do
+    setDefaultCursor xC_left_ptr
     spawnIfExists "picom" "picom --config ~/.xmonad/picom/picom.conf -b"
     spawnIfExists "polybar" "polybar -c ~/.xmonad/polybar/config.ini main &"
     spawnOnce "xsetroot -solid '#1a1b26'"
